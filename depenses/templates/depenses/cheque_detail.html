@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Chèque #{{ cheque.numero }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Chèque <span class="text-primary">#{{ cheque.numero }}</span></h1>
+    <div>
+      <a href="{% url 'depenses:cheque_update' cheque.pk %}" class="btn btn-outline-secondary">
+        <i class="bi bi-pencil"></i> Modifier
+      </a>
+      <a href="{% url 'depenses:cheque_list' %}" class="btn btn-outline-dark">
+        <i class="bi bi-arrow-left"></i> Retour
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Date</dt>
+            <dd class="col-sm-8">{{ cheque.date|date:"l d F Y" }}</dd>
+            <dt class="col-sm-4">Tireur</dt>
+            <dd class="col-sm-8">{{ cheque.tireur|default:"—" }}</dd>
+            <dt class="col-sm-4">Montant chèque</dt>
+            <dd class="col-sm-8 fw-bold text-success fs-5">{{ cheque.montant|intcomma }} Ar</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mt-3">
+        <div class="card-header bg-white fw-semibold">
+          <i class="bi bi-list-ul"></i> Dépenses ({{ cheque.nb_depenses }})
+        </div>
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Type</th>
+              <th>Bénéficiaire</th>
+              <th>Responsable</th>
+              <th class="text-end">Montant</th>
+              <th class="text-center">Images</th>
+              <th class="text-center">Docs</th>
+              <th>Remarque</th>
+              <th class="text-end"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in cheque.depenses.all %}
+            <tr>
+              <td><span class="badge bg-light text-dark border">{{ d.type_depense.nom }}</span></td>
+              <td>{{ d.beneficiaire|default:"—" }}</td>
+              <td>{{ d.personne_responsable|default:"—" }}</td>
+              <td class="text-end">{{ d.montant|intcomma }}</td>
+              <td class="text-center">
+                {% if d.a_des_images %}
+                  <a href="{{ d.images.first.image.url }}" target="_blank"
+                    class="badge bg-success text-decoration-none"
+                    title="{{ d.nb_images }} image(s)">
+                    <i class="bi bi-images"></i> {{ d.nb_images }}
+                  </a>
+                {% else %}
+                  <span class="badge bg-light text-muted border">0</span>
+                {% endif %}
+              </td>
+              <td class="text-center">
+                {% include "depenses/_badges_depense.html" with d=d %}
+              </td>
+              <td class="text-muted small">{{ d.remarque|truncatechars:50 }}</td>
+              <td class="text-end">
+                <a href="{% url 'depenses:depense_image_manage' d.pk %}"
+                  class="btn btn-sm btn-outline-primary" title="Gérer les images">
+                  <i class="bi bi-cloud-upload"></i>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" class="text-center text-muted py-4">Aucune dépense.</td></tr>
+            {% endfor %}
+          </tbody>
+          <tfoot class="table-light">
+            <tr>
+              <th colspan="3" class="text-end">Total</th>
+              <th class="text-end">{{ cheque.total_depenses|intcomma }} Ar</th>
+              <th colspan="2"></th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-semibold">Bilan</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Montant chèque</span>
+            <strong>{{ cheque.montant|intcomma }} Ar</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Total dépenses</span>
+            <strong>{{ cheque.total_depenses|intcomma }} Ar</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between
+            {% if cheque.est_equilibre %}bg-success-subtle{% else %}bg-warning-subtle{% endif %}">
+            <span>Solde</span>
+            <strong>{{ cheque.solde|intcomma }} Ar</strong>
+          </li>
+        </ul>
+      </div>
+
+      {% if cheque.est_approuvable %}
+        <div class="alert alert-success mt-3 small">
+          <i class="bi bi-check-circle"></i> Toutes les dépenses sont complètes.
+        </div>
+      {% elif not cheque.annule %}
+        <div class="alert alert-warning mt-3 small">
+          <i class="bi bi-exclamation-triangle"></i> Certaines dépenses ne sont pas complètes.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <h1 class="h4">Supprimer cette image ?</h1>
+      <img src="{{ img.image.url }}" style="max-height:200px;border-radius:6px;" class="mb-3">
+      <p class="text-muted">
+        Dépense : chèque #{{ img.depense.cheque.numero }} —
+        {{ img.depense.type_depense.nom }}.
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Oui, supprimer</button>
+        <a href="{% url 'depenses:depense_image_manage' img.depense.pk %}"
+           class="btn btn-outline-secondary">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

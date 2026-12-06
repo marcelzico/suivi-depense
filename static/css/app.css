@@ -1,0 +1,83 @@
+/* ============ Global ============ */
+body {
+  background-color: #f5f7fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.navbar-brand {
+  letter-spacing: .5px;
+}
+
+main.container-fluid {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ============ Cards ============ */
+.card {
+  border-radius: .6rem;
+}
+
+.kpi-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.08) !important;
+}
+
+/* ============ Tables ============ */
+.table > :not(caption) > * > * {
+  padding: .55rem .75rem;
+}
+.table thead th {
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .4px;
+  color: #6c757d;
+  font-weight: 600;
+  border-bottom: 2px solid #dee2e6;
+}
+.table-hover tbody tr:hover {
+  background-color: #f1f5fb;
+}
+
+/* ============ Statut badges (match Excel column) ============ */
+.badge-statut {
+  font-weight: 500;
+  font-size: .75rem;
+  padding: .35em .65em;
+  border-radius: .4rem;
+}
+.statut-complet  { background: #d1e7dd; color: #0a5c2e; }
+.statut-manque   { background: #fff3cd; color: #7a5f00; }
+.statut-beaucoup { background: #f8d7da; color: #7a1521; }
+.statut-quelque  { background: #ffe6cc; color: #7a3f00; }
+.statut-inconnu  { background: #e2e3e5; color: #41464b; }
+
+/* ============ Progress ============ */
+.progress {
+  background-color: #e9ecef;
+  border-radius: .5rem;
+  overflow: hidden;
+}
+.progress-bar.bg-gradient-primary {
+  background: linear-gradient(90deg, #0d6efd, #5a9bff);
+}
+
+/* ============ Forms ============ */
+.form-label {
+  font-weight: 500;
+  font-size: .875rem;
+  color: #495057;
+}
+.form-check input[type="checkbox"] {
+  margin-right: .35rem;
+}
+
+/* ============ Print ============ */
+@media print {
+  .navbar, footer, .btn, .pagination { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}

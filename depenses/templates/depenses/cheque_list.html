@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Chèques{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- ===== Header ===== -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-list-check"></i> Chèques</h1>
+    <a href="{% url 'depenses:cheque_create' %}" class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> Nouveau chèque
+    </a>
+  </div>
+
+  <!-- ===== Filtres ===== -->
+  <form class="card card-body border-0 shadow-sm mb-3" method="get">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input type="search" name="q" value="{{ filters.q }}"
+               class="form-control" placeholder="N°, tireur, bénéficiaire, remarque…">
+      </div>
+      <div class="col-md-3">
+        <select name="type" class="form-select">
+          <option value="">— Type de dépense —</option>
+          {% for t in types %}
+            <option value="{{ t.id }}"
+              {% if filters.type == t.id|stringformat:"s" %}selected{% endif %}>
+              {{ t.nom }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="annule" class="form-select">
+          <option value="0" {% if filters.annule == "0" %}selected{% endif %}>Actifs</option>
+          <option value="1" {% if filters.annule == "1" %}selected{% endif %}>Annulés</option>
+          <option value=""  {% if filters.annule == "" %}selected{% endif %}>Tous</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-outline-secondary w-100">
+          <i class="bi bi-search"></i> Filtrer
+        </button>
+      </div>
+      <div class="col-md-1">
+        <a href="{% url 'depenses:cheque_list' %}" class="btn btn-outline-dark w-100" title="Réinitialiser">
+          <i class="bi bi-x-lg"></i>
+        </a>
+      </div>
+    </div>
+  </form>
+
+  <!-- ===== Résumé ===== -->
+  <div class="d-flex justify-content-between small text-muted mb-2">
+    <span><strong>{{ total_count }}</strong> chèque(s)</span>
+    <span>Total montant : <strong>{{ total_montant|intcomma }} Ar</strong></span>
+  </div>
+
+  <!-- ===== Table ===== -->
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>N°</th>
+            <th>Date</th>
+            <th>Tireur</th>
+            <th class="text-end">Montant</th>
+            <th class="text-center" title="Nombre de dépenses">Dép.</th>
+            <th class="text-end">Total dép.</th>
+            <th class="text-end">Solde</th>
+            <th>Statut</th>
+            <th class="text-end"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in page_obj %}
+          <tr class="{% if c.annule %}table-secondary{% endif %}">
+            <td>
+              <a href="{% url 'depenses:cheque_detail' c.pk %}"
+                 class="fw-semibold {% if c.annule %}text-decoration-line-through text-muted{% endif %}">
+                #{{ c.numero }}
+              </a>
+            </td>
+            <td class="small">{{ c.date|date:"d/m/Y" }}</td>
+            <td class="small">{{ c.tireur|default:"—" }}</td>
+            <td class="text-end {% if c.annule %}text-decoration-line-through text-muted{% endif %}">
+              {{ c.montant|intcomma }}
+            </td>
+            <td class="text-center">
+              <span class="badge bg-secondary">{{ c.nb_depenses }}</span>
+            </td>
+            <td class="text-end">{{ c.total_depenses|intcomma }}</td>
+            <td class="text-end fw-semibold
+              {% if c.solde != 0 %}text-danger{% else %}text-success{% endif %}">
+              {{ c.solde|intcomma }}
+            </td>
+            <td>
+              {% if c.annule %}
+                <span class="badge bg-secondary"><i class="bi bi-x-circle"></i> Annulé</span>
+              {% elif c.nb_depenses == 0 %}
+                <span class="badge bg-warning text-dark"><i class="bi bi-dash-circle"></i> Sans dépenses</span>
+              {% elif c.est_approuvable %}
+                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Approuvable</span>
+              {% else %}
+                <span class="badge bg-danger"><i class="bi bi-exclamation-circle"></i> Incomplet</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{% url 'depenses:cheque_update' c.pk %}"
+                 class="btn btn-sm btn-outline-secondary" title="Modifier">
+                <i class="bi bi-pencil"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="9" class="text-center text-muted py-4">
+              Aucun chèque trouvé.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== Pagination ===== -->
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-3">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode }}">
+            &laquo;
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}&{{ request.GET.urlencode }}">{{ num }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link"
+             href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode }}">
+            &raquo;
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+
+</div>
+{% endblock %}

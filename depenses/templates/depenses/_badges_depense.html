@@ -1,0 +1,15 @@
+{# templates/depenses/_badges_depense.html #}
+<span title="Facture" class="badge {% if d.facture %}bg-success{% else %}bg-danger{% endif %}">
+  <i class="bi bi-receipt"></i>
+</span>
+<span title="Scannée" class="badge {% if d.scanee %}bg-success{% else %}bg-danger{% endif %}">
+  <i class="bi bi-file-earmark-check"></i>
+</span>
+<span title="Pièce physique" class="badge {% if d.piece_physique %}bg-success{% else %}bg-danger{% endif %}">
+  <i class="bi bi-file-earmark-text"></i>
+</span>
+{% if d.a_des_images %}
+  <span title="{{ d.nb_images }} image(s)" class="badge bg-info text-dark">
+    <i class="bi bi-image"></i> {{ d.nb_images }}
+  </span>
+{% endif %}

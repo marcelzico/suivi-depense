@@ -1,0 +1,8 @@
+{% widthratio oui|add:non oui|add:non 100 as total %}
+<div class="d-flex align-items-center">
+  <div class="progress flex-grow-1 me-2" style="height:6px">
+    <div class="progress-bar bg-success" role="progressbar"
+         style="width: {% widthratio oui oui|add:non 100 %}%"></div>
+  </div>
+  <small class="text-muted">{{ oui }}/{{ oui|add:non }}</small>
+</div>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1 class="h3 mb-3">{{ titre }}</h1>
+
+  <form method="post" class="card border-0 shadow-sm">
+    {% csrf_token %}
+    <div class="card-body">
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">{{ form.date.label }} *</label>
+          {{ form.date }}{{ form.date.errors }}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">{{ form.montant.label }} (Ar) *</label>
+          {{ form.montant }}{{ form.montant.errors }}
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row g-3">
+        <div class="col-md-3 form-check ms-2">
+          {{ form.bordereau }} <label class="form-check-label">Bordereau reçu</label>
+        </div>
+        <div class="col-md-3 form-check">
+          {{ form.papier_don }} <label class="form-check-label">Papier de don reçu</label>
+        </div>
+        <div class="col-md-3 form-check">
+          {{ form.releve }} <label class="form-check-label">Relevé reçu</label>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-12">
+          <label class="form-label">{{ form.remarque.label }}</label>
+          {{ form.remarque }}{{ form.remarque.errors }}
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer bg-white d-flex justify-content-end gap-2">
+      <a href="{% url 'depenses:versement_list' %}" class="btn btn-outline-secondary">Annuler</a>
+      <button class="btn btn-primary"><i class="bi bi-check2"></i> Enregistrer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

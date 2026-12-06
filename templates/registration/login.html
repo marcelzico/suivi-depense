@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:420px; margin-top:8vh">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <h2 class="h4 mb-3 text-center"><i class="bi bi-shield-lock"></i> Connexion</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="alert alert-danger small">Identifiants invalides.</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label">Utilisateur</label>
+          <input name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mot de passe</label>
+          <input name="password" type="password" class="form-control" required>
+        </div>
+        <button class="btn btn-primary w-100">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
