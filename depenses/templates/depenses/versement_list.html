@@ -3,33 +3,35 @@
 {% block title %}Versements{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
+<div class="container-fluid px-2 px-md-4">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
     <h1 class="h3 mb-0"><i class="bi bi-arrow-down-circle"></i> Versements</h1>
-    <a href="{% url 'depenses:versement_create' %}" class="btn btn-primary">
-      <i class="bi bi-plus-lg"></i> Nouveau versement
+    <a href="{% url 'depenses:versement_create' %}" class="btn btn-primary btn-sm flex-shrink-0">
+      <i class="bi bi-plus-lg"></i><span class="d-none d-sm-inline ms-1">Nouveau</span>
     </a>
   </div>
 
   <form class="card card-body border-0 shadow-sm mb-3" method="get">
     <div class="row g-2">
-      <div class="col-md-6">
+      <div class="col-12 col-md-6">
         <input type="search" name="q" value="{{ filters.q }}"
-               class="form-control" placeholder="Rechercher dans les remarques…">
+               class="form-control form-control-sm" placeholder="Rechercher…">
       </div>
-      <div class="col-md-3">
-        <select name="statut" class="form-select">
+      <div class="col-6 col-md-3">
+        <select name="statut" class="form-select form-select-sm">
           <option value="">— Tous —</option>
           <option value="complet"   {% if filters.statut == "complet" %}selected{% endif %}>Complets</option>
           <option value="incomplet" {% if filters.statut == "incomplet" %}selected{% endif %}>Incomplets</option>
         </select>
       </div>
-      <div class="col-md-2">
-        <button class="btn btn-outline-secondary w-100"><i class="bi bi-search"></i> Filtrer</button>
+      <div class="col-4 col-md-2">
+        <button class="btn btn-outline-secondary btn-sm w-100">
+          <i class="bi bi-search"></i><span class="d-none d-sm-inline ms-1">Filtrer</span>
+        </button>
       </div>
-      <div class="col-md-1">
-        <a href="{% url 'depenses:versement_list' %}" class="btn btn-outline-dark w-100">
+      <div class="col-2 col-md-1">
+        <a href="{% url 'depenses:versement_list' %}" class="btn btn-outline-dark btn-sm w-100">
           <i class="bi bi-x-lg"></i>
         </a>
       </div>
@@ -48,31 +50,40 @@
           <tr>
             <th>Date</th>
             <th class="text-end">Montant</th>
-            <th class="text-center">Bordereau</th>
-            <th class="text-center">Papier don</th>
-            <th class="text-center">Relevé</th>
+            <th class="d-none d-md-table-cell text-center">Bord.</th>
+            <th class="d-none d-md-table-cell text-center">Papier</th>
+            <th class="d-none d-md-table-cell text-center">Relevé</th>
             <th>Statut</th>
-            <th>Remarque</th>
-            <th></th>
+            <th class="d-none d-lg-table-cell">Remarque</th>
+            <th class="text-end"></th>
           </tr>
         </thead>
         <tbody>
           {% for v in page_obj %}
           <tr>
-            <td><a href="{% url 'depenses:versement_detail' v.pk %}" class="fw-semibold">
-              {{ v.date|date:"d/m/Y" }}</a></td>
-            <td class="text-end fw-semibold text-success">{{ v.montant|intcomma }} Ar</td>
-            <td class="text-center">{% include "depenses/_yn.html" with val=v.bordereau %}</td>
-            <td class="text-center">{% include "depenses/_yn.html" with val=v.papier_don %}</td>
-            <td class="text-center">{% include "depenses/_yn.html" with val=v.releve %}</td>
+            <td>
+              <a href="{% url 'depenses:versement_detail' v.pk %}" class="fw-semibold">
+                {{ v.date|date:"d/m/Y" }}
+              </a>
+              {# mobile-only compact docs #}
+              <div class="d-md-none small text-muted mt-1">
+                {% if v.bordereau %}<i class="bi bi-check-circle text-success"></i>{% else %}<i class="bi bi-x-circle text-danger"></i>{% endif %} Bord.
+                {% if v.papier_don %}<i class="bi bi-check-circle text-success"></i>{% else %}<i class="bi bi-x-circle text-danger"></i>{% endif %} Papier
+                {% if v.releve %}<i class="bi bi-check-circle text-success"></i>{% else %}<i class="bi bi-x-circle text-danger"></i>{% endif %} Relevé
+              </div>
+            </td>
+            <td class="text-end fw-semibold text-success">{{ v.montant|intcomma }}</td>
+            <td class="d-none d-md-table-cell text-center">{% include "depenses/_yn.html" with val=v.bordereau %}</td>
+            <td class="d-none d-md-table-cell text-center">{% include "depenses/_yn.html" with val=v.papier_don %}</td>
+            <td class="d-none d-md-table-cell text-center">{% include "depenses/_yn.html" with val=v.releve %}</td>
             <td>
               {% if v.est_complet %}
-                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Complet</span>
+                <span class="badge bg-success"><i class="bi bi-check-circle"></i><span class="d-none d-sm-inline"> Complet</span></span>
               {% else %}
-                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle"></i> Incomplet</span>
+                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle"></i><span class="d-none d-sm-inline"> Incomplet</span></span>
               {% endif %}
             </td>
-            <td class="text-muted small">{{ v.remarque|truncatechars:40|default:"—" }}</td>
+            <td class="d-none d-lg-table-cell text-muted small">{{ v.remarque|truncatechars:30|default:"—" }}</td>
             <td class="text-end">
               <a href="{% url 'depenses:versement_update' v.pk %}"
                  class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
@@ -88,7 +99,7 @@
 
   {% if page_obj.has_other_pages %}
   <nav class="mt-3">
-    <ul class="pagination justify-content-center">
+    <ul class="pagination pagination-sm justify-content-center flex-wrap">
       {% if page_obj.has_previous %}
         <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode }}">&laquo;</a></li>
       {% endif %}

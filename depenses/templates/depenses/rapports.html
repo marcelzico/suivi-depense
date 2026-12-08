@@ -3,65 +3,62 @@
 {% block title %}Rapports{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container px-2 px-md-4">
 
   <h1 class="h3 mb-3"><i class="bi bi-bar-chart"></i> Rapports</h1>
 
-  <!-- ===== Totaux globaux ===== -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-4">
+  <!-- Totaux globaux -->
+  <div class="row g-2 g-md-3 mb-3 mb-md-4">
+    <div class="col-12 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">
-            <i class="bi bi-arrow-down-circle text-success"></i> Total versements
+            <i class="bi bi-arrow-down-circle text-success"></i> Versements
           </div>
-          <div class="display-6 fw-bold text-success">
+          <div class="h4 h2-md fw-bold text-success mb-0">
             {{ totaux.versements|intcomma }} <small class="fs-6">Ar</small>
           </div>
         </div>
       </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">
-            <i class="bi bi-arrow-up-circle text-danger"></i> Total dépenses
+            <i class="bi bi-arrow-up-circle text-danger"></i> Dépenses
           </div>
-          <div class="display-6 fw-bold text-danger">
+          <div class="h4 h2-md fw-bold text-danger mb-0">
             {{ totaux.depenses|intcomma }} <small class="fs-6">Ar</small>
           </div>
         </div>
       </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100
         {% if totaux.solde >= 0 %}border-start border-4 border-success{% else %}border-start border-4 border-danger{% endif %}">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Solde global</div>
-          <div class="display-6 fw-bold {% if totaux.solde >= 0 %}text-success{% else %}text-danger{% endif %}">
+          <div class="h4 h2-md fw-bold {% if totaux.solde >= 0 %}text-success{% else %}text-danger{% endif %} mb-0">
             {{ totaux.solde|intcomma }} <small class="fs-6">Ar</small>
           </div>
-          <div class="text-muted small">Versements − Dépenses</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- Dépenses par type                                            -->
-  <!-- ============================================================ -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white fw-semibold">
-      <i class="bi bi-tags me-1"></i> Dépenses par type (chèques actifs)
+  <!-- Dépenses par type -->
+  <div class="card border-0 shadow-sm mb-3 mb-md-4">
+    <div class="card-header bg-white fw-semibold py-2">
+      <i class="bi bi-tags me-1"></i> Dépenses par type
     </div>
-    <div class="card-body p-0">
+    <div class="table-responsive">
       <table class="table table-hover mb-0 align-middle">
         <thead class="table-light">
           <tr>
             <th>Type</th>
             <th class="text-center" style="width:12%">Nb</th>
             <th class="text-end" style="width:25%">Total</th>
-            <th style="width:35%">Répartition</th>
+            <th class="d-none d-md-table-cell" style="width:35%">Répartition</th>
           </tr>
         </thead>
         <tbody>
@@ -70,7 +67,7 @@
             <td><span class="badge bg-light text-dark border">{{ t.nom }}</span></td>
             <td class="text-center"><span class="badge bg-secondary">{{ t.nb }}</span></td>
             <td class="text-end fw-semibold">{{ t.total|intcomma }} Ar</td>
-            <td>
+            <td class="d-none d-md-table-cell">
               <div class="progress" style="height:6px">
                 <div class="progress-bar bg-gradient-primary"
                      role="progressbar"
@@ -82,34 +79,19 @@
           <tr><td colspan="4" class="text-center text-muted py-4">Aucune donnée.</td></tr>
           {% endfor %}
         </tbody>
-        {% if par_type %}
-        <tfoot class="table-light">
-          <tr>
-            <th colspan="2" class="text-end">Total</th>
-            <th class="text-end">{{ totaux.depenses|intcomma }} Ar</th>
-            <th></th>
-          </tr>
-        </tfoot>
-        {% endif %}
       </table>
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- Dépenses par mois                                            -->
-  <!-- ============================================================ -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white fw-semibold">
+  <!-- Dépenses par mois -->
+  <div class="card border-0 shadow-sm mb-3 mb-md-4">
+    <div class="card-header bg-white fw-semibold py-2">
       <i class="bi bi-calendar3 me-1"></i> Dépenses par mois
     </div>
-    <div class="card-body p-0">
+    <div class="table-responsive">
       <table class="table table-hover mb-0">
         <thead class="table-light">
-          <tr>
-            <th>Mois</th>
-            <th class="text-center">Nb</th>
-            <th class="text-end">Total</th>
-          </tr>
+          <tr><th>Mois</th><th class="text-center">Nb</th><th class="text-end">Total</th></tr>
         </thead>
         <tbody>
           {% for m in par_mois %}
@@ -126,21 +108,15 @@
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- Versements par mois                                          -->
-  <!-- ============================================================ -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white fw-semibold">
+  <!-- Versements par mois -->
+  <div class="card border-0 shadow-sm mb-3 mb-md-4">
+    <div class="card-header bg-white fw-semibold py-2">
       <i class="bi bi-arrow-down-circle text-success me-1"></i> Versements par mois
     </div>
-    <div class="card-body p-0">
+    <div class="table-responsive">
       <table class="table table-hover mb-0">
         <thead class="table-light">
-          <tr>
-            <th>Mois</th>
-            <th class="text-center">Nb</th>
-            <th class="text-end">Total</th>
-          </tr>
+          <tr><th>Mois</th><th class="text-center">Nb</th><th class="text-end">Total</th></tr>
         </thead>
         <tbody>
           {% for m in versements_par_mois %}

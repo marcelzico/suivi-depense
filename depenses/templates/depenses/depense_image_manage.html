@@ -3,59 +3,49 @@
 {% block title %}Images — dépense #{{ depense.id }}{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container px-2 px-md-4">
 
-  <!-- Breadcrumb / header -->
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
     <div>
-      <h1 class="h3 mb-0">
-        <i class="bi bi-images"></i> Images de la dépense
-      </h1>
+      <h1 class="h3 mb-0"><i class="bi bi-images"></i> Images</h1>
       <p class="text-muted mb-0 small">
         Chèque #{{ depense.cheque.numero }} ·
         {{ depense.type_depense.nom }} ·
         {{ depense.montant|intcomma }} Ar
-        {% if depense.beneficiaire %} · {{ depense.beneficiaire }}{% endif %}
       </p>
     </div>
-    <a href="{% url 'depenses:cheque_detail' depense.cheque.pk %}" class="btn btn-outline-dark">
-      <i class="bi bi-arrow-left"></i> Retour au chèque
+    <a href="{% url 'depenses:cheque_detail' depense.cheque.pk %}" class="btn btn-outline-dark btn-sm">
+      <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline ms-1">Retour</span>
     </a>
   </div>
 
-  <!-- ===== Images existantes ===== -->
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white fw-semibold">
-      Images enregistrées
-      <span class="badge bg-secondary ms-1">{{ depense.nb_images }}</span>
+  <!-- Images existantes -->
+  <div class="card border-0 shadow-sm mb-3 mb-md-4">
+    <div class="card-header bg-white fw-semibold py-2">
+      Enregistrées <span class="badge bg-secondary ms-1">{{ depense.nb_images }}</span>
     </div>
-    <div class="card-body">
+    <div class="card-body p-2 p-md-3">
       {% if depense.images.all %}
-        <div class="row g-3">
+        <div class="row g-2 g-md-3">
           {% for img in depense.images.all %}
-            <div class="col-md-3">
+            <div class="col-6 col-sm-4 col-md-3">
               <div class="card h-100">
                 <a href="{{ img.image.url }}" target="_blank">
-                  <img src="{{ img.image.url }}"
-                       class="card-img-top"
-                       style="height:180px;object-fit:cover;">
+                  <img src="{{ img.image.url }}" class="card-img-top"
+                       style="height:140px;object-fit:cover;">
                 </a>
                 <div class="card-body p-2">
-                  <div class="small text-muted mb-2">
+                  <div class="small text-muted text-truncate mb-1">
                     {{ img.legende|default:"(sans légende)" }}
                   </div>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <a href="{{ img.image.url }}" target="_blank"
-                       class="btn btn-sm btn-outline-secondary">
+                  <div class="d-flex justify-content-between">
+                    <a href="{{ img.image.url }}" target="_blank" class="btn btn-sm btn-outline-secondary py-0">
                       <i class="bi bi-eye"></i>
                     </a>
-                    <form method="post"
-                          action="{% url 'depenses:depense_image_delete' img.pk %}"
-                          onsubmit="return confirm('Supprimer cette image ?');">
+                    <form method="post" action="{% url 'depenses:depense_image_delete' img.pk %}"
+                          onsubmit="return confirm('Supprimer ?');">
                       {% csrf_token %}
-                      <button class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-trash"></i>
-                      </button>
+                      <button class="btn btn-sm btn-outline-danger py-0"><i class="bi bi-trash"></i></button>
                     </form>
                   </div>
                 </div>
@@ -64,17 +54,17 @@
           {% endfor %}
         </div>
       {% else %}
-        <p class="text-muted mb-0">Aucune image pour cette dépense.</p>
+        <p class="text-muted mb-0 small">Aucune image.</p>
       {% endif %}
     </div>
   </div>
 
-  <!-- ===== Formulaire d'upload ===== -->
+  <!-- Upload -->
   <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white fw-semibold">
-      <i class="bi bi-cloud-upload"></i> Ajouter / modifier des images
+    <div class="card-header bg-white fw-semibold py-2">
+      <i class="bi bi-cloud-upload"></i> Ajouter / modifier
     </div>
-    <div class="card-body">
+    <div class="card-body p-2 p-md-3">
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ formset.management_form }}
@@ -83,53 +73,54 @@
           <div class="alert alert-danger">{{ formset.non_form_errors }}</div>
         {% endif %}
 
-        <table class="table align-middle" id="images-table">
-          <thead class="table-light">
-            <tr>
-              <th style="width:40%">Fichier</th>
-              <th>Légende</th>
-              <th class="text-center" style="width:10%">Suppr.</th>
-            </tr>
-          </thead>
-          <tbody id="images-body">
-            {% for f in formset %}
-              <tr class="image-row">
-                {{ f.id }}
-                <td>
-                  {{ f.image }}
-                  {% if f.instance.pk and f.instance.image %}
-                    <div class="mt-2">
-                      <a href="{{ f.instance.image.url }}" target="_blank">
-                        <img src="{{ f.instance.image.url }}"
-                             style="max-height:60px;border-radius:4px;">
-                      </a>
-                    </div>
-                  {% endif %}
-                  {{ f.image.errors }}
-                </td>
-                <td>{{ f.legende }}{{ f.legende.errors }}</td>
-                <td class="text-center">{{ f.DELETE }}</td>
+        <div class="table-responsive">
+          <table class="table align-middle" id="images-table">
+            <thead class="table-light">
+              <tr>
+                <th style="min-width:200px">Fichier</th>
+                <th>Légende</th>
+                <th class="text-center" style="width:80px">Suppr.</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody id="images-body">
+              {% for f in formset %}
+                <tr class="image-row">
+                  {{ f.id }}
+                  <td>
+                    {{ f.image }}
+                    {% if f.instance.pk and f.instance.image %}
+                      <div class="mt-2">
+                        <a href="{{ f.instance.image.url }}" target="_blank">
+                          <img src="{{ f.instance.image.url }}"
+                               style="max-height:60px;border-radius:4px;">
+                        </a>
+                      </div>
+                    {% endif %}
+                    {{ f.image.errors }}
+                  </td>
+                  <td>{{ f.legende }}{{ f.legende.errors }}</td>
+                  <td class="text-center">{{ f.DELETE }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
 
         <button type="button" id="add-image" class="btn btn-outline-primary btn-sm">
-          <i class="bi bi-plus-lg"></i> Ajouter une image
+          <i class="bi bi-plus-lg"></i><span class="d-none d-sm-inline ms-1">Ajouter</span>
         </button>
 
-        <div class="d-flex justify-content-end mt-4 gap-2">
+        <div class="d-flex justify-content-end mt-3 gap-2 flex-wrap">
           <a href="{% url 'depenses:cheque_detail' depense.cheque.pk %}"
-             class="btn btn-outline-secondary">Annuler</a>
-          <button class="btn btn-primary">
-            <i class="bi bi-check2"></i> Enregistrer les images
+             class="btn btn-outline-secondary btn-sm">Annuler</a>
+          <button class="btn btn-primary btn-sm">
+            <i class="bi bi-check2"></i> Enregistrer
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Empty-form template for JS cloning -->
   <div id="empty-image-form" style="display:none">
     <table><tbody>
       <tr class="image-row">
@@ -150,11 +141,9 @@
   const totalForms = document.getElementById("id_images-TOTAL_FORMS");
   const body = document.getElementById("images-body");
   const empty = document.getElementById("empty-image-form");
-
   document.getElementById("add-image").addEventListener("click", function () {
     const index = parseInt(totalForms.value, 10);
-    const html = empty.innerHTML.replace(/__prefix__/g, index);
-    body.insertAdjacentHTML("beforeend", html);
+    body.insertAdjacentHTML("beforeend", empty.innerHTML.replace(/__prefix__/g, index));
     totalForms.value = index + 1;
   });
 })();

@@ -9,17 +9,19 @@ class ChequeForm(forms.ModelForm):
         fields = ["numero", "date", "tireur", "montant", "annule"]
         widgets = {
             "numero": forms.NumberInput(attrs={"class": "form-control"}),
-            "date": forms.DateInput(attrs={"class": "form-control", "type": "date"}),
+            "date": forms.DateInput(
+                format="%Y-%m-%d",
+                attrs={"class": "form-control", "type": "date"},
+            ),
             "tireur": forms.TextInput(attrs={"class": "form-control"}),
             "montant": forms.NumberInput(attrs={"class": "form-control", "step": "0.01"}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Only auto-fill when creating (no instance / unsaved)
+        # Auto-fill only on create
         if not self.instance.pk:
             self.fields["numero"].initial = Cheque.next_numero()
-
 
 class DepenseForm(forms.ModelForm):
     class Meta:
@@ -48,11 +50,12 @@ DepenseFormSet = inlineformset_factory(
 class VersementForm(forms.ModelForm):
     class Meta:
         model = Versement
-        fields = [
-            "date", "montant", "bordereau", "papier_don", "releve", "remarque",
-        ]
+        fields = ["date", "montant", "bordereau", "papier_don", "releve", "remarque"]
         widgets = {
-            "date": forms.DateInput(attrs={"class": "form-control", "type": "date"}),
+            "date": forms.DateInput(
+                format="%Y-%m-%d",
+                attrs={"class": "form-control", "type": "date"},
+            ),
             "montant": forms.NumberInput(attrs={"class": "form-control", "step": "0.01"}),
             "remarque": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
         }

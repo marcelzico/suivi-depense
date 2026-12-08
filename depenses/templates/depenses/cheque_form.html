@@ -2,50 +2,47 @@
 {% block title %}{{ titre }}{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container px-2 px-md-4">
   <h1 class="h3 mb-3">{{ titre }}</h1>
 
   <form method="post" class="card border-0 shadow-sm">
     {% csrf_token %}
 
-    <div class="card-body">
+    <div class="card-body p-2 p-md-3">
       {% if form.non_field_errors %}
         <div class="alert alert-danger">{{ form.non_field_errors }}</div>
       {% endif %}
 
-      <!-- Chèque info -->
-      <h5 class="mb-3 text-muted">Informations du chèque</h5>
-      <div class="row g-3 mb-4">
-        <div class="col-md-3">
-          <label class="form-label">{{ form.numero.label }} *</label>
+      <h5 class="mb-2 mb-md-3 text-muted">Informations du chèque</h5>
+      <div class="row g-2 g-md-3 mb-3 mb-md-4">
+        <div class="col-6 col-md-3">
+          <label class="form-label small">{{ form.numero.label }} *</label>
           {{ form.numero }}{{ form.numero.errors }}
         </div>
-        <div class="col-md-3">
-          <label class="form-label">{{ form.date.label }}</label>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">{{ form.date.label }}</label>
           {{ form.date }}{{ form.date.errors }}
         </div>
-        <div class="col-md-3">
-          <label class="form-label">{{ form.tireur.label }}</label>
+        <div class="col-12 col-md-3">
+          <label class="form-label small">{{ form.tireur.label }}</label>
           {{ form.tireur }}{{ form.tireur.errors }}
         </div>
-        <div class="col-md-3">
-          <label class="form-label">{{ form.montant.label }} (Ar) *</label>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">{{ form.montant.label }} (Ar) *</label>
           {{ form.montant }}{{ form.montant.errors }}
         </div>
-        <div class="col-md-3 form-check ms-2">
-          {{ form.annule }} <label class="form-check-label text-danger">Annulé</label>
+        <div class="col-6 col-md-3 form-check ms-2 mt-4 mt-md-4">
+          {{ form.annule }} <label class="form-check-label text-danger small">Annulé</label>
         </div>
       </div>
 
-      <!-- manage formset -->
-      {{ formset.management_form }}
-
-      <h5 class="mb-3 text-muted d-flex justify-content-between align-items-center">
-        <span>Dépenses</span>
+      <div class="d-flex justify-content-between align-items-center mb-2 mb-md-3">
+        <h5 class="mb-0 text-muted">Dépenses</h5>
         <button type="button" class="btn btn-sm btn-outline-primary" id="add-row">
-          <i class="bi bi-plus-lg"></i> Ajouter une ligne
+          <i class="bi bi-plus-lg"></i><span class="d-none d-sm-inline ms-1">Ajouter</span>
         </button>
-      </h5>
+      </div>
+      {{ formset.management_form }}
 
       {% if formset.non_form_errors %}
         <div class="alert alert-danger">{{ formset.non_form_errors }}</div>
@@ -55,14 +52,14 @@
         <table class="table align-middle" id="depenses-table">
           <thead class="table-light">
             <tr>
-              <th style="min-width:160px">Type *</th>
-              <th>Bénéficiaire</th>
-              <th>Responsable</th>
-              <th style="width:140px">Montant *</th>
-              <th class="text-center">Facture</th>
-              <th class="text-center">Scannée</th>
-              <th class="text-center">Pièce</th>
-              <th>Remarque</th>
+              <th style="min-width:140px">Type *</th>
+              <th class="d-none d-md-table-cell">Bénéficiaire</th>
+              <th class="d-none d-lg-table-cell">Responsable</th>
+              <th style="width:130px">Montant *</th>
+              <th class="text-center" title="Facture">Fact.</th>
+              <th class="text-center" title="Scannée">Scan</th>
+              <th class="text-center" title="Pièce physique">Pièce</th>
+              <th class="d-none d-lg-table-cell">Remarque</th>
               <th class="text-center">Suppr.</th>
             </tr>
           </thead>
@@ -70,14 +67,18 @@
             {% for f in formset %}
               <tr class="depense-row">
                 {{ f.id }}
-                <td>{{ f.type_depense }}{{ f.type_depense.errors }}</td>
-                <td>{{ f.beneficiaire }}</td>
-                <td>{{ f.personne_responsable }}</td>
+                <td>{{ f.type_depense }}{{ f.type_depense.errors }}
+                  {# Mobile-only extra fields #}
+                  <div class="d-md-none mt-1">{{ f.beneficiaire }}</div>
+                  <div class="d-lg-none mt-1">{{ f.remarque }}</div>
+                </td>
+                <td class="d-none d-md-table-cell">{{ f.beneficiaire }}</td>
+                <td class="d-none d-lg-table-cell">{{ f.personne_responsable }}</td>
                 <td>{{ f.montant }}{{ f.montant.errors }}</td>
                 <td class="text-center">{{ f.facture }}</td>
                 <td class="text-center">{{ f.scanee }}</td>
                 <td class="text-center">{{ f.piece_physique }}</td>
-                <td>{{ f.remarque }}</td>
+                <td class="d-none d-lg-table-cell">{{ f.remarque }}</td>
                 <td class="text-center">
                   {{ f.DELETE }}
                   <button type="button" class="btn btn-sm btn-outline-danger remove-row">
@@ -85,85 +86,84 @@
                   </button>
                 </td>
               </tr>
+              {% if f.errors %}
+                <tr><td colspan="9" class="text-danger small">{{ f.errors }}</td></tr>
+              {% endif %}
             {% endfor %}
           </tbody>
         </table>
       </div>
-
-      <!-- Django's hidden empty-form template -->
-      <div id="empty-form" style="display:none">
-        <table><tbody>
-          <tr class="depense-row">
-            {{ formset.empty_form.id }}
-            <td>{{ formset.empty_form.type_depense }}</td>
-            <td>{{ formset.empty_form.beneficiaire }}</td>
-            <td>{{ formset.empty_form.personne_responsable }}</td>
-            <td>{{ formset.empty_form.montant }}</td>
-            <td class="text-center">{{ formset.empty_form.facture }}</td>
-            <td class="text-center">{{ formset.empty_form.scanee }}</td>
-            <td class="text-center">{{ formset.empty_form.piece_physique }}</td>
-            <td>{{ formset.empty_form.remarque }}</td>
-            <td class="text-center">
-              {{ formset.empty_form.DELETE }}
-              <button type="button" class="btn btn-sm btn-outline-danger remove-row">
-                <i class="bi bi-x"></i>
-              </button>
-            </td>
-          </tr>
-        </tbody></table>
-      </div>
     </div>
 
-    <div class="card-footer bg-white d-flex justify-content-end gap-2">
-      <a href="{% url 'depenses:cheque_list' %}" class="btn btn-outline-secondary">Annuler</a>
-      <button class="btn btn-primary"><i class="bi bi-check2"></i> Enregistrer</button>
+    <div class="card-footer bg-white d-flex justify-content-end gap-2 flex-wrap">
+      <a href="{% url 'depenses:cheque_list' %}" class="btn btn-outline-secondary btn-sm">Annuler</a>
+      <button class="btn btn-primary btn-sm"><i class="bi bi-check2"></i> Enregistrer</button>
     </div>
   </form>
+
+  <div id="empty-form" style="display:none">
+    <table><tbody>
+      <tr class="depense-row">
+        {{ formset.empty_form.id }}
+        <td>
+          {{ formset.empty_form.type_depense }}
+          <div class="d-md-none mt-1">{{ formset.empty_form.beneficiaire }}</div>
+          <div class="d-lg-none mt-1">{{ formset.empty_form.remarque }}</div>
+        </td>
+        <td class="d-none d-md-table-cell">{{ formset.empty_form.beneficiaire }}</td>
+        <td class="d-none d-lg-table-cell">{{ formset.empty_form.personne_responsable }}</td>
+        <td>{{ formset.empty_form.montant }}</td>
+        <td class="text-center">{{ formset.empty_form.facture }}</td>
+        <td class="text-center">{{ formset.empty_form.scanee }}</td>
+        <td class="text-center">{{ formset.empty_form.piece_physique }}</td>
+        <td class="d-none d-lg-table-cell">{{ formset.empty_form.remarque }}</td>
+        <td class="text-center">
+          {{ formset.empty_form.DELETE }}
+          <button type="button" class="btn btn-sm btn-outline-danger remove-row">
+            <i class="bi bi-x"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody></table>
+  </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
 (function () {
-  const totalFormsInput = document.getElementById("id_depenses-TOTAL_FORMS");
+  const totalForms = document.getElementById("id_depenses-TOTAL_FORMS");
   const body = document.getElementById("depenses-body");
-  const emptyForm = document.getElementById("empty-form");
+  const empty = document.getElementById("empty-form");
 
-  // Create a new row by cloning empty_form's HTML and replacing __prefix__
-  function addRow() {
-    const index = parseInt(totalFormsInput.value, 10);
-    const html = emptyForm.innerHTML.replace(/__prefix__/g, index);
-    body.insertAdjacentHTML("beforeend", html);
-    totalFormsInput.value = index + 1;
-    bindRemoveButtons();
-  }
-
-  // Mark a row for deletion (soft delete via Django formset)
   function bindRemoveButtons() {
     body.querySelectorAll(".remove-row").forEach(function (btn) {
       if (btn.dataset.bound) return;
       btn.dataset.bound = "1";
       btn.addEventListener("click", function () {
         const row = btn.closest("tr");
-        const deleteBox = row.querySelector('input[type="checkbox"][name$="-DELETE"]');
-        if (deleteBox && deleteBox.name.indexOf("__prefix__") === -1) {
-          // Existing row: check DELETE so Django removes it on submit
-          deleteBox.checked = true;
+        const del = row.querySelector('input[type="checkbox"][name$="-DELETE"]');
+        if (del && del.name.indexOf("__prefix__") === -1) {
+          del.checked = true;
           row.style.display = "none";
         } else {
-          // Fresh unsaved row: just remove from DOM
           row.remove();
-          // Recompute TOTAL_FORMS (harmless if we don't, but cleaner)
           const remaining = body.querySelectorAll("tr.depense-row:not([style*='display: none'])").length;
-          totalFormsInput.value = remaining;
+          totalForms.value = remaining;
         }
       });
     });
   }
 
-  document.getElementById("add-row").addEventListener("click", addRow);
+  document.getElementById("add-row").addEventListener("click", function () {
+    const index = parseInt(totalForms.value, 10);
+    const html = empty.innerHTML.replace(/__prefix__/g, index);
+    body.insertAdjacentHTML("beforeend", html);
+    totalForms.value = index + 1;
+    bindRemoveButtons();
+  });
+
   bindRemoveButtons();
 })();
 </script>
 {% endblock %}
-

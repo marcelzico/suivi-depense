@@ -6,11 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Gestion des dépenses{% endblock %}</title>
 
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body>
@@ -20,7 +17,9 @@
     <a class="navbar-brand fw-bold" href="{% url 'depenses:dashboard' %}">
       <i class="bi bi-wallet2 me-2"></i>Suivi Dépenses
     </a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMain">
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMain"
+            aria-controls="navMain" aria-expanded="false" aria-label="Menu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navMain">
@@ -40,11 +39,11 @@
         </li>
         <li class="nav-item">
           <a class="nav-link {% if 'versement' in request.resolver_match.url_name %}active{% endif %}"
-            href="{% url 'depenses:versement_list' %}">
+             href="{% url 'depenses:versement_list' %}">
             <i class="bi bi-arrow-down-circle"></i> Versements
             {% if nav_versements %}<span class="badge bg-secondary ms-1">{{ nav_versements }}</span>{% endif %}
           </a>
-        </li> 
+        </li>
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'rapports' %}active{% endif %}"
              href="{% url 'depenses:rapports' %}">
@@ -54,12 +53,12 @@
       </ul>
       <ul class="navbar-nav">
         {% if user.is_authenticated %}
-          <li class="nav-item">
+          <li class="nav-item d-none d-lg-flex align-items-center">
             <span class="navbar-text me-3"><i class="bi bi-person-circle"></i> {{ user.username }}</span>
           </li>
           <li class="nav-item">
             <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}
-              <button class="btn btn-outline-light btn-sm">Déconnexion</button>
+              <button class="btn btn-outline-light btn-sm w-100 mt-2 mt-lg-0">Déconnexion</button>
             </form>
           </li>
         {% endif %}
@@ -68,22 +67,20 @@
   </div>
 </nav>
 
-<main class="container-fluid py-4">
+<main class="container-fluid py-3 py-md-4 px-2 px-md-4">
   {% if messages %}
-    <div class="container">
-      {% for msg in messages %}
-        <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show">
-          {{ msg }}
-          <button class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-      {% endfor %}
-    </div>
+    {% for msg in messages %}
+      <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show">
+        {{ msg }}
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
   {% endif %}
 
   {% block content %}{% endblock %}
 </main>
 
-<footer class="text-center text-muted py-4 small">
+<footer class="text-center text-muted py-3 small">
   Suivi des dépenses — {% now "Y" %}
 </footer>
 

@@ -110,9 +110,18 @@ LANGUAGE_CODE = 'fr-fr'
 
 TIME_ZONE = 'Indian/Antananarivo'
 
-USE_I18N = True
+# USE_I18N = True
 
 USE_TZ = True
+
+USE_L10N = True  # default in Django 5 already
+
+# Force ISO for the *widget rendering* only
+DATE_INPUT_FORMATS = [
+    "%Y-%m-%d",   # ISO — what <input type="date"> needs
+    "%d/%m/%Y",   # French
+    "%d-%m-%Y",
+]
 
 USE_THOUSAND_SEPARATOR = True   # 1 234 567
 

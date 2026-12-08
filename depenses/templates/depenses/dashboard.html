@@ -5,112 +5,101 @@
 {% block content %}
 <div class="container">
 
-  <!-- ============================================================ -->
-  <!-- SECTION 1 — CHÈQUES & DÉPENSES (sortant)                     -->
-  <!-- ============================================================ -->
-  <h2 class="h5 text-uppercase text-muted mb-3">
+  <!-- SECTION 1 — CHÈQUES & DÉPENSES -->
+  <h2 class="h6 text-uppercase text-muted mb-2 mb-md-3">
     <i class="bi bi-arrow-up-circle text-danger me-1"></i> Sorties — Chèques & Dépenses
   </h2>
 
-  <div class="row g-3 mb-4">
+  <div class="row g-2 g-md-3 mb-3 mb-md-4">
 
-    <div class="col-md-3">
+    <div class="col-6 col-md-6 col-lg-3">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Chèques actifs</div>
-          <div class="display-5 fw-bold text-primary">{{ stats.total_actifs }}</div>
+          <div class="h2 h1-md fw-bold text-primary mb-1">{{ stats.total_actifs }}</div>
           <div class="text-muted small">
-            sur {{ stats.total_cheques }} total · {{ stats.total_annules }} annulés
+            / {{ stats.total_cheques }} · {{ stats.total_annules }} annulés
           </div>
         </div>
       </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-6 col-md-6 col-lg-3">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Montant chèques</div>
-          <div class="display-6 fw-bold text-success">
+          <div class="h4 h2-md fw-bold text-success mb-1">
             {{ stats.montant_cheques|intcomma }} <small class="fs-6">Ar</small>
           </div>
-          <div class="text-muted small">
-            dépenses : {{ stats.montant_depenses|intcomma }} Ar
-          </div>
+          <div class="text-muted small">dép. : {{ stats.montant_depenses|intcomma }} Ar</div>
         </div>
       </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-6 col-md-6 col-lg-3">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Dépenses</div>
-          <div class="display-5 fw-bold text-info">{{ stats.depenses_total }}</div>
-          <div class="text-muted small">
-            {{ stats.factures_oui }} facturées · {{ stats.factures_non }} sans facture
-          </div>
+          <div class="h2 h1-md fw-bold text-info mb-1">{{ stats.depenses_total }}</div>
+          <div class="text-muted small">{{ stats.factures_oui }} fact. · {{ stats.factures_non }} sans</div>
         </div>
       </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-6 col-md-6 col-lg-3">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Approuvables</div>
-          <div class="display-5 fw-bold text-success">{{ stats.approuvables_oui }}</div>
-          <div class="text-muted small">
-            {{ stats.approuvables_non }} à compléter
-          </div>
+          <div class="h2 h1-md fw-bold text-success mb-1">{{ stats.approuvables_oui }}</div>
+          <div class="text-muted small">{{ stats.approuvables_non }} à compléter</div>
         </div>
       </div>
     </div>
 
   </div>
 
-  <div class="row g-4 mb-4">
+  <div class="row g-2 g-md-4 mb-3 mb-md-4">
 
-    <!-- ===== Suivi documentaire (Dépenses) ===== -->
-    <div class="col-lg-5">
+    <!-- Suivi doc Dépenses -->
+    <div class="col-12 col-lg-5">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-white fw-semibold">
-          <i class="bi bi-folder-check me-1"></i> Suivi documentaire — Dépenses
+        <div class="card-header bg-white fw-semibold py-2">
+          <i class="bi bi-folder-check me-1"></i> Suivi — Dépenses
         </div>
-        <div class="card-body p-0">
+        <div class="table-responsive">
           <table class="table table-hover mb-0 align-middle">
             <thead class="table-light">
               <tr>
                 <th>Étape</th>
                 <th class="text-center text-success">Oui</th>
                 <th class="text-center text-danger">Non</th>
-                <th style="width:40%">Progression</th>
+                <th class="d-none d-md-table-cell" style="width:40%">Progression</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><i class="bi bi-receipt text-primary"></i> Factures reçues</td>
+                <td><i class="bi bi-receipt text-primary"></i> Factures</td>
                 <td class="text-center fw-bold">{{ stats.factures_oui }}</td>
                 <td class="text-center text-danger">{{ stats.factures_non }}</td>
-                <td>{% include "depenses/_progress.html" with oui=stats.factures_oui non=stats.factures_non %}</td>
+                <td class="d-none d-md-table-cell">{% include "depenses/_progress.html" with oui=stats.factures_oui non=stats.factures_non %}</td>
               </tr>
               <tr>
                 <td><i class="bi bi-file-earmark-check text-primary"></i> Scannées</td>
                 <td class="text-center fw-bold">{{ stats.scanee_oui }}</td>
                 <td class="text-center text-danger">{{ stats.scanee_non }}</td>
-                <td>{% include "depenses/_progress.html" with oui=stats.scanee_oui non=stats.scanee_non %}</td>
+                <td class="d-none d-md-table-cell">{% include "depenses/_progress.html" with oui=stats.scanee_oui non=stats.scanee_non %}</td>
               </tr>
               <tr>
-                <td><i class="bi bi-file-earmark-text text-primary"></i> Pièces physiques</td>
+                <td><i class="bi bi-file-earmark-text text-primary"></i> Pièces</td>
                 <td class="text-center fw-bold">{{ stats.pieces_oui }}</td>
                 <td class="text-center text-danger">{{ stats.pieces_non }}</td>
-                <td>{% include "depenses/_progress.html" with oui=stats.pieces_oui non=stats.pieces_non %}</td>
+                <td class="d-none d-md-table-cell">{% include "depenses/_progress.html" with oui=stats.pieces_oui non=stats.pieces_non %}</td>
               </tr>
               <tr class="table-light">
-                <td>
-                  <i class="bi bi-patch-check text-success"></i>
-                  <strong>Approuvables</strong>
-                </td>
+                <td><i class="bi bi-patch-check text-success"></i> <strong>Approuvables</strong></td>
                 <td class="text-center fw-bold">{{ stats.approuvables_oui }}</td>
                 <td class="text-center text-danger">{{ stats.approuvables_non }}</td>
-                <td>{% include "depenses/_progress.html" with oui=stats.approuvables_oui non=stats.approuvables_non %}</td>
+                <td class="d-none d-md-table-cell">{% include "depenses/_progress.html" with oui=stats.approuvables_oui non=stats.approuvables_non %}</td>
               </tr>
             </tbody>
           </table>
@@ -118,33 +107,33 @@
       </div>
     </div>
 
-    <!-- ===== Top types ===== -->
-    <div class="col-lg-7">
+    <!-- Top types -->
+    <div class="col-12 col-lg-7">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-white fw-semibold d-flex justify-content-between">
-          <span><i class="bi bi-pie-chart me-1"></i> Top 5 types de dépenses</span>
+        <div class="card-header bg-white fw-semibold py-2 d-flex justify-content-between">
+          <span><i class="bi bi-pie-chart me-1"></i> Top 5 types</span>
           <a class="small text-decoration-none" href="{% url 'depenses:rapports' %}">
-            Voir tout <i class="bi bi-arrow-right"></i>
+            Tout <i class="bi bi-arrow-right"></i>
           </a>
         </div>
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           {% for t in top_types %}
-            <div class="mb-3">
-              <div class="d-flex justify-content-between mb-1">
+            <div class="mb-2 mb-md-3">
+              <div class="d-flex justify-content-between mb-1 small">
                 <span class="fw-semibold">{{ t.nom }}</span>
                 <span class="text-muted">
                   {{ t.total|intcomma }} Ar
                   <span class="badge bg-light text-dark border ms-1">{{ t.nb }}</span>
                 </span>
               </div>
-              <div class="progress" style="height:8px">
+              <div class="progress" style="height:6px">
                 <div class="progress-bar bg-gradient-primary"
                      role="progressbar"
                      style="width: {% widthratio t.total top_types.0.total 100 %}%"></div>
               </div>
             </div>
           {% empty %}
-            <p class="text-muted mb-0">Aucune donnée.</p>
+            <p class="text-muted mb-0 small">Aucune donnée.</p>
           {% endfor %}
         </div>
       </div>
@@ -152,22 +141,20 @@
 
   </div>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 2 — VERSEMENTS (entrant)                             -->
-  <!-- ============================================================ -->
-  <h2 class="h5 text-uppercase text-muted mb-3 mt-4">
+  <!-- SECTION 2 — VERSEMENTS -->
+  <h2 class="h6 text-uppercase text-muted mb-2 mb-md-3 mt-3 mt-md-4">
     <i class="bi bi-arrow-down-circle text-success me-1"></i> Entrées — Versements
   </h2>
 
-  <div class="row g-3 mb-4">
+  <div class="row g-2 g-md-3 mb-3 mb-md-4">
 
-    <div class="col-md-4">
+    <div class="col-12 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">
             <i class="bi bi-arrow-down-circle text-success"></i> Total versements
           </div>
-          <div class="display-6 fw-bold text-success">
+          <div class="h4 h2-md fw-bold text-success mb-1">
             {{ stats.montant_versements|intcomma }} <small class="fs-6">Ar</small>
           </div>
           <div class="text-muted small">{{ stats.versements_total }} versement(s)</div>
@@ -175,44 +162,42 @@
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="text-muted small text-uppercase">Versements complets</div>
-          <div class="display-5 fw-bold text-success">{{ stats.versements_complets }}</div>
-          <div class="text-muted small">
-            {{ stats.versements_incomplets }} à compléter
-          </div>
+        <div class="card-body p-2 p-md-3">
+          <div class="text-muted small text-uppercase">Complets</div>
+          <div class="h2 h1-md fw-bold text-success mb-1">{{ stats.versements_complets }}</div>
+          <div class="text-muted small">{{ stats.versements_incomplets }} à compléter</div>
         </div>
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
       <div class="card kpi-card border-0 shadow-sm h-100
         {% if stats.solde_global >= 0 %}border-start border-4 border-success{% else %}border-start border-4 border-danger{% endif %}">
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="text-muted small text-uppercase">Solde global</div>
-          <div class="display-6 fw-bold {% if stats.solde_global >= 0 %}text-success{% else %}text-danger{% endif %}">
+          <div class="h4 h2-md fw-bold {% if stats.solde_global >= 0 %}text-success{% else %}text-danger{% endif %} mb-1">
             {{ stats.solde_global|intcomma }} <small class="fs-6">Ar</small>
           </div>
-          <div class="text-muted small">Versements − Dépenses</div>
+          <div class="text-muted small">V − D</div>
         </div>
       </div>
     </div>
 
   </div>
 
-  <div class="row g-4 mb-4">
+  <div class="row g-2 g-md-4 mb-3 mb-md-4">
 
-    <!-- ===== Suivi documentaire (Versements) ===== -->
-    <div class="col-lg-5">
+    <!-- Suivi Versements -->
+    <div class="col-12 col-lg-5">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-white fw-semibold">
-          <i class="bi bi-folder-check me-1"></i> Suivi documentaire — Versements
+        <div class="card-header bg-white fw-semibold py-2">
+          <i class="bi bi-folder-check me-1"></i> Suivi — Versements
         </div>
-        <div class="card-body">
+        <div class="card-body p-2 p-md-3">
           <div class="mb-3">
-            <div class="d-flex justify-content-between mb-1">
+            <div class="d-flex justify-content-between mb-1 small">
               <span class="fw-semibold"><i class="bi bi-check-circle text-success"></i> Complets</span>
               <span class="text-muted">{{ stats.versements_complets }}</span>
             </div>
@@ -222,7 +207,7 @@
             </div>
           </div>
           <div>
-            <div class="d-flex justify-content-between mb-1">
+            <div class="d-flex justify-content-between mb-1 small">
               <span class="fw-semibold"><i class="bi bi-exclamation-circle text-warning"></i> Incomplets</span>
               <span class="text-muted">{{ stats.versements_incomplets }}</span>
             </div>
@@ -235,21 +220,19 @@
       </div>
     </div>
 
-    <!-- ===== Versements à compléter ===== -->
-    <div class="col-lg-7">
+    <!-- Versements à compléter -->
+    <div class="col-12 col-lg-7">
       <div class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+        <div class="card-header bg-white fw-semibold py-2 d-flex justify-content-between">
           <span>
             <i class="bi bi-exclamation-triangle text-warning me-1"></i>
-            Versements à compléter
+            À compléter
             <span class="badge bg-warning text-dark ms-1">{{ stats.versements_incomplets }}</span>
           </span>
           <a class="small text-decoration-none"
-             href="{% url 'depenses:versement_list' %}?statut=incomplet">
-            Voir tout <i class="bi bi-arrow-right"></i>
-          </a>
+             href="{% url 'depenses:versement_list' %}?statut=incomplet">Tout</a>
         </div>
-        <div class="card-body p-0">
+        <div class="table-responsive">
           <table class="table table-hover mb-0 align-middle">
             <thead class="table-light">
               <tr>
@@ -266,7 +249,7 @@
                     {{ v.date|date:"d/m/Y" }}
                   </a>
                 </td>
-                <td class="text-end">{{ v.montant|intcomma }} Ar</td>
+                <td class="text-end">{{ v.montant|intcomma }}</td>
                 <td>
                   {% for doc in v.docs_manquants %}
                     <span class="badge bg-warning text-dark">{{ doc }}</span>
@@ -274,12 +257,9 @@
                 </td>
               </tr>
               {% empty %}
-              <tr>
-                <td colspan="3" class="text-center text-muted py-4">
-                  <i class="bi bi-check-circle text-success fs-5"></i>
-                  Tous les versements sont complets 🎉
-                </td>
-              </tr>
+              <tr><td colspan="3" class="text-center text-muted py-4 small">
+                <i class="bi bi-check-circle text-success"></i> Tous complets 🎉
+              </td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -289,32 +269,28 @@
 
   </div>
 
-  <!-- ============================================================ -->
-  <!-- SECTION 3 — DÉPENSES À VÉRIFIER                              -->
-  <!-- ============================================================ -->
-  <div class="row g-4">
+  <!-- SECTION 3 — DÉPENSES À VÉRIFIER -->
+  <div class="row g-2 g-md-4">
     <div class="col-12">
       <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+        <div class="card-header bg-white fw-semibold py-2 d-flex justify-content-between">
           <span>
             <i class="bi bi-exclamation-triangle text-warning me-1"></i>
             Dépenses à vérifier
             <span class="badge bg-warning text-dark ms-1">{{ stats.approuvables_non }}</span>
           </span>
-          <a class="small text-decoration-none" href="{% url 'depenses:cheque_list' %}">
-            Voir les chèques <i class="bi bi-arrow-right"></i>
-          </a>
+          <a class="small text-decoration-none" href="{% url 'depenses:cheque_list' %}">Chèques</a>
         </div>
-        <div class="card-body p-0">
+        <div class="table-responsive">
           <table class="table table-hover mb-0 align-middle">
             <thead class="table-light">
               <tr>
                 <th>Chèque</th>
-                <th>Type</th>
-                <th>Bénéficiaire</th>
+                <th class="d-none d-md-table-cell">Type</th>
+                <th>Bénéf.</th>
                 <th class="text-end">Montant</th>
-                <th>Documents manquants</th>
-                <th>Remarque</th>
+                <th>Manquants</th>
+                <th class="d-none d-lg-table-cell">Remarque</th>
               </tr>
             </thead>
             <tbody>
@@ -325,31 +301,22 @@
                     #{{ d.cheque.numero }}
                   </a>
                 </td>
-                <td>
+                <td class="d-none d-md-table-cell">
                   <span class="badge bg-light text-dark border">{{ d.type_depense.nom }}</span>
                 </td>
                 <td>{{ d.beneficiaire|default:"—" }}</td>
-                <td class="text-end">{{ d.montant|intcomma }} Ar</td>
+                <td class="text-end">{{ d.montant|intcomma }}</td>
                 <td>
-                  {% if not d.facture %}
-                    <span class="badge bg-danger"><i class="bi bi-receipt"></i> Facture</span>
-                  {% endif %}
-                  {% if not d.scanee %}
-                    <span class="badge bg-warning text-dark"><i class="bi bi-file-earmark-check"></i> Scan</span>
-                  {% endif %}
-                  {% if not d.piece_physique %}
-                    <span class="badge bg-warning text-dark"><i class="bi bi-file-earmark-text"></i> Pièce</span>
-                  {% endif %}
+                  {% if not d.facture %}<span class="badge bg-danger">Fact.</span>{% endif %}
+                  {% if not d.scanee %}<span class="badge bg-warning text-dark">Scan</span>{% endif %}
+                  {% if not d.piece_physique %}<span class="badge bg-warning text-dark">Pièce</span>{% endif %}
                 </td>
-                <td class="text-muted small">{{ d.remarque|truncatechars:40|default:"—" }}</td>
+                <td class="d-none d-lg-table-cell text-muted small">{{ d.remarque|truncatechars:30|default:"—" }}</td>
               </tr>
               {% empty %}
-              <tr>
-                <td colspan="6" class="text-center text-muted py-4">
-                  <i class="bi bi-check-circle text-success fs-5"></i>
-                  Aucune dépense à vérifier 🎉
-                </td>
-              </tr>
+              <tr><td colspan="6" class="text-center text-muted py-4 small">
+                <i class="bi bi-check-circle text-success"></i> Aucune dépense à vérifier 🎉
+              </td></tr>
               {% endfor %}
             </tbody>
           </table>

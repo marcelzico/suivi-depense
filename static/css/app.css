@@ -81,3 +81,101 @@ main.container-fluid {
   body { background: white; }
   .card { box-shadow: none !important; border: 1px solid #ddd !important; }
 }
+
+
+/* ============================================================
+   Mobile refinements
+   ============================================================ */
+
+/* Responsive font-size helper: h1-md = h1-like on md+, h2-like on mobile */
+@media (min-width: 768px) {
+  .h1-md { font-size: calc(1.375rem + 1.5vw); }
+  .h2-md { font-size: calc(1.325rem + 0.9vw); }
+}
+
+/* Tighten table cell paddings on small screens */
+@media (max-width: 576px) {
+  .table > :not(caption) > * > * {
+    padding: .4rem .35rem;
+    font-size: .85rem;
+  }
+  .table thead th {
+    font-size: .7rem;
+    letter-spacing: .2px;
+  }
+  /* Stack cards in KPI row already use col-6, keep them compact */
+  .kpi-card .card-body {
+    padding: .5rem;
+  }
+  /* Badge icons-only mode on very small screens */
+  .badge {
+    font-size: .7rem;
+    padding: .3em .45em;
+  }
+  /* Formsets: smaller inputs */
+  .table input.form-control,
+  .table select.form-select {
+    font-size: .85rem;
+    padding: .25rem .5rem;
+    min-width: 90px;
+  }
+  /* Compact pagination */
+  .pagination-sm .page-link {
+    padding: .25rem .5rem;
+    font-size: .8rem;
+  }
+}
+
+/* Better tap targets on touch devices */
+@media (hover: none) {
+  .btn,
+  .page-link,
+  .nav-link {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Prevent iOS zoom on focused inputs (font-size < 16px triggers zoom) */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  /* But keep the table inputs smaller visually via zoom-out baseline */
+  .table input.form-control,
+  .table select.form-select {
+    font-size: 14px !important;
+  }
+}
+
+/* Fixed footer on mobile — hide it to save vertical space */
+@media (max-width: 576px) {
+  footer {
+    padding: .5rem 0 !important;
+    font-size: .75rem !important;
+  }
+}
+
+/* Card headers: tighter on mobile */
+@media (max-width: 576px) {
+  .card-header {
+    padding: .5rem .75rem;
+    font-size: .9rem;
+  }
+  .card-body {
+    padding: .75rem;
+  }
+}
+
+/* Sticky first column in wide tables? Optional but useful. Uncomment if you want. */
+
+@media (max-width: 768px) {
+  .table-responsive table th:first-child,
+  .table-responsive table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+  }
+}
