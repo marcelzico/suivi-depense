@@ -74,6 +74,39 @@ class Cheque(models.Model):
             return AppSettings.get().numero_depart
         return last + 1
 
+    @property
+    def docs_rollup(self):
+        """
+        Returns a dict describing the roll-up of doc completeness across
+        all dépenses of this cheque:
+            {
+            "facture":        "tous" | "partiel" | "aucun" | "vide",
+            "scanee":         ...,
+            "piece_physique": ...,
+            }
+        """
+        deps = list(self.depenses.all())
+        if not deps:
+            return {
+                "facture": "vide",
+                "scanee": "vide",
+                "piece_physique": "vide",
+            }
+
+        def rollup(attr):
+            n_yes = sum(1 for d in deps if getattr(d, attr))
+            if n_yes == 0:
+                return "aucun"
+            if n_yes == len(deps):
+                return "tous"
+            return "partiel"
+
+        return {
+            "facture": rollup("facture"),
+            "scanee": rollup("scanee"),
+            "piece_physique": rollup("piece_physique"),
+        }
+
 
 class Depense(models.Model):
     cheque = models.ForeignKey(Cheque, on_delete=models.CASCADE, related_name="depenses")

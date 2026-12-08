@@ -84,14 +84,16 @@ def dashboard(request):
     })
     
 
+from django.db.models import Count, Q
+
 @login_required
 def cheque_list(request):
     qs = Cheque.objects.prefetch_related("depenses__type_depense")
 
+    # filters (unchanged)
     q = request.GET.get("q", "").strip()
     type_id = request.GET.get("type", "")
     annule = request.GET.get("annule", "0")
-    equilibre = request.GET.get("equilibre", "")
 
     if q:
         qs = qs.filter(
@@ -106,6 +108,20 @@ def cheque_list(request):
         qs = qs.filter(annule=True)
     elif annule == "0":
         qs = qs.filter(annule=False)
+
+    # ---- roll-up annotations (one query for the whole page) ----
+    qs = qs.annotate(
+        nb_deps=Count("depenses", distinct=True),
+        nb_facture=Count(
+            "depenses", filter=Q(depenses__facture=True), distinct=True
+        ),
+        nb_scanee=Count(
+            "depenses", filter=Q(depenses__scanee=True), distinct=True
+        ),
+        nb_piece=Count(
+            "depenses", filter=Q(depenses__piece_physique=True), distinct=True
+        ),
+    )
 
     paginator = Paginator(qs.order_by("numero"), 50)
     page = paginator.get_page(request.GET.get("page"))
